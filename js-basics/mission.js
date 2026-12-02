@@ -66,8 +66,11 @@ for (let month = 0; month < 6; month++) {
 
 let totalCal = 0;
 let countCal = 0;
-while (totalCal < 300000) {
+let calculateNum = 300000;
+while (totalCal < calculateNum) {
   countCal += 1;
   totalCal += fee;
 }
-console.log(`${countCal}개월째에 누적 ${totalCal}원으로 30만원 이상이 됩니다.`);
+console.log(
+  `${countCal}개월째에 누적 ${totalCal}원으로 ${calculateNum / 10000}만원 이상이 됩니다.`,
+);
