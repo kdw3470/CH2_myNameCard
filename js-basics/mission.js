@@ -74,3 +74,64 @@ while (totalCal < calculateNum) {
 console.log(
   `${countCal}개월째에 누적 ${totalCal}원으로 ${calculateNum / 10000}만원 이상이 됩니다.`,
 );
+
+const members = [
+  ["이수영", "17", "토", true, true],
+  ["김칸트", "30", "화", true, false],
+  ["박건강", "70", "일", false, true],
+  ["최하늘", "45", "수", false, false],
+];
+
+function calcFee(age, day, isMember, hasCoupon) {
+  let fee = 0;
+  ageNum = Number(age);
+  if (ageNum <= 19) {
+    fee = 40000;
+  } else if (ageNum <= 64) {
+    fee = 60000;
+  } else {
+    fee = 30000;
+  }
+
+  let feeHoliday = 0;
+  let classDay = "평일반";
+  switch (day) {
+    case "토":
+    case "일":
+      feeHoliday = 5000;
+      classDay = "주말반";
+      break;
+  }
+  fee += feeHoliday;
+
+  if (isMember) {
+    fee = Math.round(fee * 0.9);
+  }
+
+  if (isMember && hasCoupon) {
+    fee -= 5000;
+  }
+  return fee;
+}
+
+console.log("=== 수강생별 월 수강료 ===");
+
+let membersum = 0;
+let memberCount = 0;
+for (let i = 0; i < 4; i++) {
+  let name = members[i][0];
+  let age = members[i][1];
+  let day = members[i][2];
+  let isMember = members[i][3];
+  let hasCoupon = members[i][4];
+  let memberFee = calcFee(age, day, isMember, hasCoupon);
+
+  membersum += memberFee;
+
+  memberCount += 1;
+
+  console.log(`${name}: ${memberFee}원`);
+}
+console.log(
+  `수강생 ${memberCount}명 · 합계 ${membersum}원 · 평균 ${Math.round(membersum / memberCount)}원`,
+);
